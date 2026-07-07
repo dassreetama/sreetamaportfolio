@@ -1,4 +1,5 @@
 import { ParticleField } from "./ParticleField";
+import Image from "next/image";
 
 function SectionHeading({
   eyebrow,
@@ -38,32 +39,47 @@ function GlassCard({
 
 export function HeroSection() {
   return (
-    <section id="home" className="relative overflow-hidden px-6 py-28 sm:px-8 lg:px-12 lg:py-36">
+    <section
+      id="home"
+      className="relative overflow-hidden px-6 py-28 sm:px-8 lg:px-12 lg:py-36"
+    >
       <ParticleField />
+
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.18),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.18),_transparent_35%)]" />
+
       <div className="absolute left-1/2 top-0 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-[120px]" />
+
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+
+        {/* Left Side */}
         <div className="max-w-3xl">
+
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-200 shadow-[0_0_30px_rgba(34,211,238,0.15)]">
             <span className="h-2.5 w-2.5 rounded-full bg-cyan-400" />
             Sreetama Das • Incoming PhD Scholar
           </div>
+
           <h1 className="max-w-4xl text-4xl font-semibold leading-[0.95] tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl">
-            Exploring the intersection of{' '}
+            Exploring the intersection of{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-violet-300 bg-clip-text text-transparent">
               Artificial Intelligence
-            </span>,{' '}
+            </span>
+            ,{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-violet-300 bg-clip-text text-transparent">
               Machine Learning
-            </span>, and{' '}
+            </span>
+            , and{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-violet-300 bg-clip-text text-transparent">
               Computational Materials Science
-            </span>{' '}
+            </span>{" "}
             for next-generation scientific discovery.
           </h1>
+
           <p className="mt-7 max-w-2xl text-lg leading-8 text-slate-400 sm:text-xl">
-            Incoming PhD Scholar at the Indian Institute of Technology Hyderabad, joining in July 2026.
+            Incoming PhD Scholar at the Indian Institute of Technology Hyderabad,
+            joining in July 2026.
           </p>
+
           <div className="mt-10 flex flex-wrap gap-4">
             <a
               href="#research"
@@ -71,6 +87,7 @@ export function HeroSection() {
             >
               View Research
             </a>
+
             <a
               href="#contact"
               className="rounded-full border border-white/15 bg-white/5 px-6 py-3 font-medium text-white transition hover:bg-white/10"
@@ -78,6 +95,7 @@ export function HeroSection() {
               Contact Me
             </a>
           </div>
+
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
               ["July 2026", "Joining"],
@@ -90,39 +108,64 @@ export function HeroSection() {
               </GlassCard>
             ))}
           </div>
+
         </div>
 
+        {/* Right Side */}
         <GlassCard className="relative overflow-hidden p-8">
+
           <div className="absolute inset-0 bg-[radial-gradient(circle,_rgba(34,211,238,0.16),_transparent_55%)]" />
-          <div className="relative">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-cyan-300/80">
-              Current Focus
-            </p>
-            <div className="mt-6 space-y-4">
-              <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-5">
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">
-                  Research Direction
-                </p>
-                <p className="mt-2 text-slate-300">
-                  Focused on next-generation scientific discovery through Artificial Intelligence, Machine Learning, and Computational Materials Science.
-                </p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-5">
-                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">
-                  Academic Path
-                </p>
-                <p className="mt-2 text-slate-300">
-                  Incoming PhD Scholar at the Indian Institute of Technology Hyderabad, starting in July 2026.
-                </p>
-              </div>
+
+          <div className="relative flex flex-col items-center">
+
+            <div className="relative h-80 w-80 overflow-hidden rounded-3xl border-4 border-cyan-400/30 shadow-2xl">
+
+              <Image
+                src="/images/profile.jpeg"
+                alt="Sreetama Das"
+                fill
+                priority
+                className="object-cover"
+              />
+
             </div>
+
+            <h2 className="mt-6 text-3xl font-bold text-white">
+              Sreetama Das
+            </h2>
+
+            <p className="mt-2 text-center text-slate-300">
+              Incoming PhD Scholar
+              <br />
+              IIT Hyderabad
+            </p>
+
+            <div className="mt-8 w-full space-y-4">
+
+              <div className="rounded-2xl border border-white/10 bg-slate-950/40 p-5">
+
+                <p className="text-sm font-semibold uppercase tracking-[0.25em] text-cyan-200">
+                  Research Interest
+                </p>
+
+                <p className="mt-2 text-slate-300">
+                  Artificial Intelligence, Machine Learning,
+                  Computational Materials Science,
+                  Drug Discovery and Scientific Computing.
+                </p>
+
+              </div>
+
+            </div>
+
           </div>
+
         </GlassCard>
+
       </div>
     </section>
   );
 }
-
 export function AboutSection() {
   return (
     <section id="about" className="px-6 py-24 sm:px-8 lg:px-12">
